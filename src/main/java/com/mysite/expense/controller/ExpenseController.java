@@ -31,11 +31,6 @@ public class ExpenseController {
     }
 
     @GetMapping("/expenses")
-    public String showExpenseList() {
-        return "expenses-list";
-    }
-
-    @GetMapping("/expenses")
     public String showExpenseList(Model model) {
         model.addAttribute("expenses", list);
         return "expenses-list";
