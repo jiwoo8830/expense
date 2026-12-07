@@ -14,6 +14,6 @@ public class ExpenseApplication {
 
 	@Bean
 	public ModelMapper modelMapper() {
-		return modelMapper();
+		return new ModelMapper();
 	}
 }
