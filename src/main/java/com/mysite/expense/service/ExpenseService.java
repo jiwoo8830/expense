@@ -3,6 +3,7 @@ package com.mysite.expense.service;
 import com.mysite.expense.dto.ExpenseDTO;
 import com.mysite.expense.entity.Expense;
 import com.mysite.expense.repository.ExpenseRepository;
+import com.mysite.expense.util.DateTimeUtil;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,7 @@ public class ExpenseService {
     //엔티티 => DTO 변환
     private ExpenseDTO mapToDTO(Expense expense) {
         ExpenseDTO expenseDTO = modelMapper.map(expense, ExpenseDTO.class);
+        expenseDTO.setDateString(DateTimeUtil.(expenseDTO.getDate()));
         return expenseDTO;
     }
 }
