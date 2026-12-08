@@ -24,13 +24,13 @@ public class ExpenseService {
         List<ExpenseDTO> listDTO = list.stream()
                 .map(expese -> mapToDTO(expese))
                 .collect(Collectors.toList());
-        return null;
+        return listDTO;
     }
 
     //엔티티 => DTO 변환
     private ExpenseDTO mapToDTO(Expense expense) {
         ExpenseDTO expenseDTO = modelMapper.map(expense, ExpenseDTO.class);
-        expenseDTO.setDateString(DateTimeUtil.(expenseDTO.getDate()));
+        expenseDTO.setDateString(DateTimeUtil.convertDateToString(expenseDTO.getDate()));
         return expenseDTO;
     }
 }

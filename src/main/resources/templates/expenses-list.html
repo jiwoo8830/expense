@@ -19,8 +19,8 @@
     <tr th:each="exp : ${expenses}">
         <td th:text="${exp.name}"></td>
         <td th:text="${exp.description}"></td>
-        <td th:text="${exp.amount}"></td>
-        <td th:text="${exp.date}"></td>
+        <td th:text="|${#numbers.formatInteger(exp.amount,0,'COMMA')}원|"></td>
+        <td th:text="${exp.dateString}"></td>
     </tr>
     </tbody>
 </table>
