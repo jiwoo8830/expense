@@ -69,6 +69,6 @@ public class ExpenseService {
         ExpenseDTO expenseDTO = mapToDTO(expense);
         //Form의 날짜입력 형식은 2023-6-17 형식이기 때문에 날짜만 다시 변환
         expenseDTO.setDateString(DateTimeUtil.convertDateToInput(expense.getDate()));
-        return mapToDTO(expense);
+        return expenseDTO;
     }
 }
