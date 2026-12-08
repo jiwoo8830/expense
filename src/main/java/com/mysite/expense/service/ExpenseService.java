@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.text.ParseException;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -36,21 +37,22 @@ public class ExpenseService {
     }
 
     //새로운 비용 저장
-    public ExpenseDTO saveExpenseDetails(ExpenseDTO expenseDTO) {
+    public ExpenseDTO saveExpenseDetails(ExpenseDTO expenseDTO) throws ParseException {
         //1. DTO => Entity
         Expense expense = mapToEntity(expenseDTO);
         //2. DB에 저장
-
+        expRepo.save(expense);
         //3. Entity => DTO
-        return null;
+        return mapToDTO(expense);
     }
 
     //DTO => 엔티티 변환
-    private Expense mapToEntity(ExpenseDTO expenseDTO) {
+    private Expense mapToEntity(ExpenseDTO expenseDTO) throws ParseException {
         Expense expense = modelMapper.map(expenseDTO, Expense.class);
         //1. expenseId 입력 ( 유니크 문자열 자동생성 )
         expense.setExpenseId((UUID.randomUUID().toString()));
         //2. date 입력
-        return null;
+        expense.setDate(DateTimeUtil.convertStringToDate(expenseDTO.getDateString()));
+        return expense;
     }
 }
