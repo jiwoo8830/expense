@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.text.ParseException;
 import java.util.ArrayList;
@@ -39,5 +40,10 @@ public class ExpenseController {
         return "redirect:/expenses";
     }
 
-
+    @GetMapping("/deleteExpense")
+    public String deleteExpense(@RequestParam String id) {
+        System.out.println("삭제 비용 번호 : " + id);
+        expService.deleteExpense(id);
+        return "redirect:/expenses";
+    }
 }

@@ -3,6 +3,9 @@ package com.mysite.expense.repository;
 import com.mysite.expense.entity.Expense;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ExpenseRepository extends JpaRepository<Expense, Long> {
+import java.util.Optional;
 
+public interface ExpenseRepository extends JpaRepository<Expense, Long> {
+    //SELECT * FROM tbl_expense WHERE expenseId=?
+    Optional<Expense> findByExpenseId(String expenseId);
 }

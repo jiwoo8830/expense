@@ -55,4 +55,10 @@ public class ExpenseService {
         expense.setDate(DateTimeUtil.convertStringToDate(expenseDTO.getDateString()));
         return expense;
     }
+
+    public void deleteExpense(String id) {
+        Expense expense = expRepo.findByExpenseId(id).orElseThrow(()->
+                new RuntimeException("해당 ID의 아이템을 찾을 수 없습니다"));
+        expRepo.delete(expense);
+    }
 }
