@@ -9,6 +9,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,5 +33,24 @@ public class ExpenseService {
         ExpenseDTO expenseDTO = modelMapper.map(expense, ExpenseDTO.class);
         expenseDTO.setDateString(DateTimeUtil.convertDateToString(expenseDTO.getDate()));
         return expenseDTO;
+    }
+
+    //새로운 비용 저장
+    public ExpenseDTO saveExpenseDetails(ExpenseDTO expenseDTO) {
+        //1. DTO => Entity
+        Expense expense = mapToEntity(expenseDTO);
+        //2. DB에 저장
+
+        //3. Entity => DTO
+        return null;
+    }
+
+    //DTO => 엔티티 변환
+    private Expense mapToEntity(ExpenseDTO expenseDTO) {
+        Expense expense = modelMapper.map(expenseDTO, Expense.class);
+        //1. expenseId 입력 ( 유니크 문자열 자동생성 )
+        expense.setExpenseId((UUID.randomUUID().toString()));
+        //2. date 입력
+        return null;
     }
 }
