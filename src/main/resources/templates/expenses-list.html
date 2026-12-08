@@ -6,9 +6,14 @@
     <title>Expense Manager</title>
 </head>
 <body>
-<h1>비용 리스트</h1>
+<h1>비용 리스트</h1><hr />
+<form method="get" th:object="${filter}"
+      th:action="@{/filterExpenses}"
+      th:field="*{keyword}">
+    키워드 검색 : <input type="text" placeholder="키워드 입력" />
+    <input type="submit" value="검색" />
+</form>
 <a th:href="@{/createExpense}">새 비용</a>
-<hr />
 <table border="1">
     <thead>
     <th>이름</th>
