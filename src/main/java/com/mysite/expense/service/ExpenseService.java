@@ -56,7 +56,9 @@ public class ExpenseService {
     private Expense mapToEntity(ExpenseDTO expenseDTO) throws ParseException {
         Expense expense = modelMapper.map(expenseDTO, Expense.class);
         //1. expenseId 입력 ( 유니크 문자열 자동생성 )
-        if(expenseDTO.getExpenseId() == null) {
+        if (expenseDTO.getExpenseId() == null
+                || expenseDTO.getExpenseId().isBlank()) {
+
             expense.setExpenseId(UUID.randomUUID().toString());
         }
 
