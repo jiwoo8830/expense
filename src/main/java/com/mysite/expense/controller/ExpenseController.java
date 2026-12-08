@@ -41,7 +41,7 @@ public class ExpenseController {
     }
 
     @GetMapping("/deleteExpense")
-    public String deleteExpense(@RequestParam String id) {
+    public String deleteExpense(@RequestParam("id") String id) {
         System.out.println("삭제 비용 번호 : " + id);
         expService.deleteExpense(id);
         return "redirect:/expenses";

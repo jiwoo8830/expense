@@ -40,7 +40,7 @@ public class ExpenseService {
     public ExpenseDTO saveExpenseDetails(ExpenseDTO expenseDTO) throws ParseException {
         //1. DTO => Entity
         Expense expense = mapToEntity(expenseDTO);
-        //2. DB에 저장
+        //2. DB에 저장(id 있으면 수정, 없으면 새로 저장)
         expRepo.save(expense);
         //3. Entity => DTO
         return mapToDTO(expense);
@@ -50,7 +50,10 @@ public class ExpenseService {
     private Expense mapToEntity(ExpenseDTO expenseDTO) throws ParseException {
         Expense expense = modelMapper.map(expenseDTO, Expense.class);
         //1. expenseId 입력 ( 유니크 문자열 자동생성 )
-        expense.setExpenseId((UUID.randomUUID().toString()));
+        if(expenseDTO.getExpenseId() == null) {
+            expense.setExpenseId(UUID.randomUUID().toString());
+        }
+
         //2. date 입력
         expense.setDate(DateTimeUtil.convertStringToDate(expenseDTO.getDateString()));
         return expense;
