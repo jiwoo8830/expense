@@ -20,7 +20,7 @@ public class ExpenseFilterController {
     @GetMapping("/filterExpenses")
     public String filterExpenses(@ModelAttribute("filter") ExpenseFilterDTO expenseFilterDTO, Model model) {
         System.out.println(expenseFilterDTO);
-        List<ExpenseDTO> list = expService.getFilterExpenses(expenseFilterDTO.getKeyword());
+        List<ExpenseDTO> list = expService.getFilterExpenses(expenseFilterDTO.getKeyword(), expenseFilterDTO.getSortBy());
         model.addAttribute("expenses", list);
         return "expenses-list";
     }

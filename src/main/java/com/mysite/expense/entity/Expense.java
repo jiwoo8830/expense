@@ -25,7 +25,7 @@ public class Expense {
 
     private String description;
 
-    private long amount;
+    private Long amount;
 
     private Date date;
 

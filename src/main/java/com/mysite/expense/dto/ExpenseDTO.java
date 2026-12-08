@@ -19,7 +19,7 @@ public class ExpenseDTO {
 
     private String description;
 
-    private long amount;
+    private Long amount;
 
     private Date date;
 
