@@ -2,7 +2,7 @@ package com.mysite.expense.util;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.sql.Date;
 
 //자바 날짜 date 를 문자열 포맷으로 변환하는 스태틱 메서드
 
