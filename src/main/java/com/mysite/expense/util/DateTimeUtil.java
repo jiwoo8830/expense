@@ -20,5 +20,11 @@ public class DateTimeUtil {
         java.util.Date date = sdf.parse(dateString);
         return new Date(date.getTime());
     }
+
+    //날짜를 폼의 입려 형식으로 바꿔줌
+    public static String convertDateToInput(Date date) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        return sdf.format(date);
+    }
 }
 

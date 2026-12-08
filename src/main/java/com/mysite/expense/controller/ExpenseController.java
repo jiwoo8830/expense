@@ -46,4 +46,11 @@ public class ExpenseController {
         expService.deleteExpense(id);
         return "redirect:/expenses";
     }
+
+    @GetMapping("/updateExpense")
+    public String updateExpense(@RequestParam String id, Model model) {
+        System.out.println("업데이트 아이템 : " + id);
+        model.addAttribute("expense", expService.getExpenseById(id));
+        return "expense-form";
+    }
 }

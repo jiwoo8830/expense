@@ -61,4 +61,14 @@ public class ExpenseService {
                 new RuntimeException("해당 ID의 아이템을 찾을 수 없습니다"));
         expRepo.delete(expense);
     }
+
+    //expenseId로 수정할 expense를 찾아 DTO로 리턴
+    public ExpenseDTO getExpenseById(String id) {
+        Expense expense = expRepo.findByExpenseId(id).orElseThrow(()->
+                new RuntimeException("해당 ID의 아이템을 찾을 수 없습니다"));
+        ExpenseDTO expenseDTO = mapToDTO(expense);
+        //Form의 날짜입력 형식은 2023-6-17 형식이기 때문에 날짜만 다시 변환
+        expenseDTO.setDateString(DateTimeUtil.convertDateToInput(expense.getDate()));
+        return mapToDTO(expense);
+    }
 }
