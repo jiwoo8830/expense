@@ -29,6 +29,12 @@ public class ExpenseService {
         return listDTO;
     }
 
+    //검색어로 이름을 검색한 결과 리스트
+    public List<ExpenseDTO> getFilterExpenses(String keyword){
+        List<Expense> list = expRepo.findByNameContaining(keyword);
+        return list.stream().map(this::mapToDTO).collect(Collectors.toList());
+    }
+
     //엔티티 => DTO 변환
     private ExpenseDTO mapToDTO(Expense expense) {
         ExpenseDTO expenseDTO = modelMapper.map(expense, ExpenseDTO.class);
@@ -74,4 +80,5 @@ public class ExpenseService {
         expenseDTO.setDateString(DateTimeUtil.convertDateToInput(expense.getDate()));
         return expenseDTO;
     }
+
 }
