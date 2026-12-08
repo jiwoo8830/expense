@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 @Controller
 public class ExpenseFilterController {
 
-    @GetMapping("/fillterExpenses")
+    @GetMapping("/filterExpenses")
     public String filterExpenses(@ModelAttribute("filter") ExpenseFilterDTO expenseFilterDTO) {
         System.out.println(expenseFilterDTO);
         return "expenses-list";
