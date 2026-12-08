@@ -24,8 +24,11 @@ public class ExpenseController {
 
     @GetMapping("/expenses")
     public String showExpenseList(Model model) {
+        List<ExpenseDTO> list = expService.getAllExpenses();
         model.addAttribute("expenses", expService.getAllExpenses());
         model.addAttribute("filter", new ExpenseFilterDTO());
+        Long total = expService.totalExpenses(list);// 총 합계
+        model.addAttribute("total", total);
         return "expenses-list";
     }
 

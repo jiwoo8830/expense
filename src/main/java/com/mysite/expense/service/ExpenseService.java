@@ -32,7 +32,6 @@ public class ExpenseService {
     //검색어로 이름을 검색한 결과 리스트
     public List<ExpenseDTO> getFilterExpenses(String keyword, String sortBy){
         List<Expense> list = expRepo.findByNameContaining(keyword);
-//        return list.stream().map(this::mapToDTO).collect(Collectors.toList());
         List<ExpenseDTO> filterlist = list.stream().map(this::mapToDTO).collect(Collectors.toList());
         if(sortBy.equals("date")) {
                     filterlist.sort(((ExpenseDTO o1, ExpenseDTO o2) -> o2.getDate().compareTo(o1.getDate())));
@@ -90,4 +89,9 @@ public class ExpenseService {
         return expenseDTO;
     }
 
+    public Long totalExpenses(List<ExpenseDTO> expenses) {
+        Long sum = expenses.stream().map(x->x.getAmount())
+                .reduce(0L, Long::sum);
+        return sum;
+    }
 }
