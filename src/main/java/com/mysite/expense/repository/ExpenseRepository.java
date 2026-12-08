@@ -3,6 +3,7 @@ package com.mysite.expense.repository;
 import com.mysite.expense.entity.Expense;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,4 +12,6 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     Optional<Expense> findByExpenseId(String expenseId);
     // 키워드로 모든 이름조회
     List<Expense> findByNameContaining(String keyword);
+    //키워드와 시작일과 종료일 사이의 값으로 조회
+    List<Expense> findByNameContainingAndDateBetween(String keyword, Date startDate, Date endDate );
 }

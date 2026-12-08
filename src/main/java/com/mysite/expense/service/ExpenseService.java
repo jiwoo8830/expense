@@ -1,6 +1,7 @@
 package com.mysite.expense.service;
 
 import com.mysite.expense.dto.ExpenseDTO;
+import com.mysite.expense.dto.ExpenseFilterDTO;
 import com.mysite.expense.entity.Expense;
 import com.mysite.expense.repository.ExpenseRepository;
 import com.mysite.expense.util.DateTimeUtil;
@@ -9,6 +10,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.text.ParseException;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -30,8 +32,16 @@ public class ExpenseService {
     }
 
     //검색어로 이름을 검색한 결과 리스트
-    public List<ExpenseDTO> getFilterExpenses(String keyword, String sortBy){
-        List<Expense> list = expRepo.findByNameContaining(keyword);
+    public List<ExpenseDTO> getFilterExpenses(ExpenseFilterDTO filterDTO) throws ParseException {
+        String keyword = filterDTO.getKeyword();
+        String sortBy = filterDTO.getSortBy();
+        String startString = filterDTO.getStartDate();
+        String endString = filterDTO.getEndDate();
+        //sql 날짜로 문자열 시작일과 종료일을 변환
+        Date startDay = !startString.isEmpty()  ? DateTimeUtil.convertStringToDate(startString) : new Date(0);
+        Date endDay = !endString.isEmpty() ? DateTimeUtil.convertStringToDate(endString) : new Date(System.currentTimeMillis());
+        //키워드 검색 시 시작일과 종료일도 AND 추가
+        List<Expense> list = expRepo.findByNameContainingAndDateBetween(keyword,startDay, endDay);
         List<ExpenseDTO> filterlist = list.stream().map(this::mapToDTO).collect(Collectors.toList());
         if(sortBy.equals("date")) {
                     filterlist.sort(((ExpenseDTO o1, ExpenseDTO o2) -> o2.getDate().compareTo(o1.getDate())));
