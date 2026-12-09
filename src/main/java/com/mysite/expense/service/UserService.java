@@ -23,7 +23,6 @@ public class UserService {
     private final UserRepository userRepo;
     private final ModelMapper modelMapper;
     private final PasswordEncoder passwordEncoder;
-    private final UserService userService;
 
     //새 유저 저장
     public void save(UserDTO userDTO) {
@@ -33,7 +32,6 @@ public class UserService {
         userRepo.save(user);
     }
 
-    // UserId => User
     private User mapToEntity(UserDTO userDTO) {
         return modelMapper.map(userDTO, User.class);
     }
@@ -46,13 +44,5 @@ public class UserService {
                 new UsernameNotFoundException("이메일을 찾을수 없습니다"));
     }
 
-    public ExpenseDTO saveExpenseDetails(ExpenseDTO expenseDTO) throws ParseException {
-        // 1. DTO => Entity
-        Expense expense = mapToEntity(expenseDTO);
-        expense.setUser(userService.getLoggedInUser()); // 로그인된 유저를 입력
-        // 2. DB에 저장
-        expense = expRepo.save(expense);
-        // 3. Entity => DTO
-        return mapToDTO(expense);
-    }
+
 }

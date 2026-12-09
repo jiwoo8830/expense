@@ -21,6 +21,7 @@ public class ExpenseService {
 
     private final ExpenseRepository expRepo;
     private final ModelMapper modelMapper;
+    private final UserService userService;
 
     //모든 비용리스트 조회
     public List<ExpenseDTO> getAllExpenses(){
@@ -60,11 +61,12 @@ public class ExpenseService {
 
     //새로운 비용 저장
     public ExpenseDTO saveExpenseDetails(ExpenseDTO expenseDTO) throws ParseException {
-        //1. DTO => Entity
+        // 1. DTO => Entity
         Expense expense = mapToEntity(expenseDTO);
-        //2. DB에 저장(id 있으면 수정, 없으면 새로 저장)
-        expRepo.save(expense);
-        //3. Entity => DTO
+        expense.setUser(userService.getLoggedInUser()); // 로그인된 유저를 입력
+        // 2. DB에 저장
+        expense = expRepo.save(expense);
+        // 3. Entity => DTO
         return mapToDTO(expense);
     }
 
@@ -104,4 +106,6 @@ public class ExpenseService {
                 .reduce(0L, Long::sum);
         return sum;
     }
+
+
 }
