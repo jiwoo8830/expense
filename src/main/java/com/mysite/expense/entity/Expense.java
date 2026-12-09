@@ -29,4 +29,7 @@ public class Expense {
 
     private Date date;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;//외래키 유저의 id 참조
 }

@@ -9,6 +9,7 @@
 <h1 th:if="${expense.id == null}">새 비용 만들기</h1>
 <h1 th:if="${expense.id != null}">비용 수정하기</h1>
 <hr />
+<div><a th:href="@{/logout}">로그아웃</a></div>
 <form   th:object="${expense}"
         th:action="@{/saveOrUpdateExpense}" method="post">
     <input type="text" th:field="*{name}" placeholder="이름 입력" />

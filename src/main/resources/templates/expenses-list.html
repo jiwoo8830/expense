@@ -7,6 +7,7 @@
 </head>
 <body>
 <h1>비용 리스트</h1><hr />
+<div><a th:href="@{/logout}">로그아웃</a></div>
 <h2>당신이 사용한 비용은 총 <span th:text="${#numbers.formatCurrency(total)}"></span> 원 입니다!</h2>
 <form method="get" th:object="${filter}"
       th:action="@{/filterExpenses}">

@@ -25,10 +25,18 @@ public class SecurityConfig {
                 .formLogin((formLogin) ->
                         formLogin
                                 .loginPage("/login")
-                                .failureUrl("/login")
+                                .failureUrl("/login?error=true")
                                 .defaultSuccessUrl("/expenses")
                                 .usernameParameter("email")
                                 .passwordParameter("password")
+                )
+                .logout((logout) ->
+                        logout
+                                .logoutUrl("/logout")
+                                .invalidateHttpSession(true)
+                                .clearAuthentication(true)
+                                .logoutSuccessUrl("/login?logout=true")
+                                .permitAll()
                 )
         ;
 
