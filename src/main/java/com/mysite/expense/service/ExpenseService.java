@@ -3,6 +3,7 @@ package com.mysite.expense.service;
 import com.mysite.expense.dto.ExpenseDTO;
 import com.mysite.expense.dto.ExpenseFilterDTO;
 import com.mysite.expense.entity.Expense;
+import com.mysite.expense.entity.User;
 import com.mysite.expense.repository.ExpenseRepository;
 import com.mysite.expense.util.DateTimeUtil;
 import lombok.RequiredArgsConstructor;
@@ -25,7 +26,8 @@ public class ExpenseService {
 
     //모든 비용리스트 조회
     public List<ExpenseDTO> getAllExpenses(){
-        List<Expense> list = expRepo.findAll();
+        User user = userService.getLoggedInUser();
+        List<Expense> list = expRepo.findByUserId(user.getId());
         List<ExpenseDTO> listDTO = list.stream()
                 .map(expese -> mapToDTO(expese))
                 .collect(Collectors.toList());
