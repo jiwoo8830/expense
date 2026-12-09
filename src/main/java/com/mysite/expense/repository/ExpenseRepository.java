@@ -13,7 +13,7 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     // 키워드로 모든 이름조회
     List<Expense> findByNameContaining(String keyword);
     //키워드와 시작일과 종료일 사이의 값으로 조회
-    List<Expense> findByNameContainingAndDateBetween(String keyword, Date startDate, Date endDate, Long id );
+    List<Expense> findByNameContainingAndDateBetweenAndUserId(String keyword, Date startDate, Date endDate, Long id );
 
     List<Expense> findByUserId(Long id);
 }

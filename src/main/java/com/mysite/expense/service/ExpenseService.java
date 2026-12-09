@@ -40,12 +40,17 @@ public class ExpenseService {
         String sortBy = filterDTO.getSortBy();
         String startString = filterDTO.getStartDate();
         String endString = filterDTO.getEndDate();
+
+        if (keyword.isBlank() && startString.isBlank()
+                && endString.isBlank()) {
+            return getAllExpenses();
+        }
         //sql 날짜로 문자열 시작일과 종료일을 변환
         Date startDay = !startString.isEmpty()  ? DateTimeUtil.convertStringToDate(startString) : new Date(0);
         Date endDay = !endString.isEmpty() ? DateTimeUtil.convertStringToDate(endString) : new Date(System.currentTimeMillis());
         //키워드 검색 시 시작일과 종료일도 AND 추가
         User user = userService.getLoggedInUser();
-        List<Expense> list = expRepo.findByNameContainingAndDateBetween(keyword,startDay, endDay, user.getId());
+        List<Expense> list = expRepo.findByNameContainingAndDateBetweenAndUserId(keyword,startDay, endDay, user.getId());
         List<ExpenseDTO> filterlist = list.stream().map(this::mapToDTO).collect(Collectors.toList());
         if(sortBy.equals("date")) {
                     filterlist.sort(((ExpenseDTO o1, ExpenseDTO o2) -> o2.getDate().compareTo(o1.getDate())));
