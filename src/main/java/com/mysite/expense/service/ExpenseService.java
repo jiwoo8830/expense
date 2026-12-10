@@ -4,6 +4,7 @@ import com.mysite.expense.dto.ExpenseDTO;
 import com.mysite.expense.dto.ExpenseFilterDTO;
 import com.mysite.expense.entity.Expense;
 import com.mysite.expense.entity.User;
+import com.mysite.expense.exception.ExpenseNotFoundException;
 import com.mysite.expense.repository.ExpenseRepository;
 import com.mysite.expense.util.DateTimeUtil;
 import lombok.RequiredArgsConstructor;
@@ -95,14 +96,14 @@ public class ExpenseService {
 
     public void deleteExpense(String id) {
         Expense expense = expRepo.findByExpenseId(id).orElseThrow(()->
-                new RuntimeException("해당 ID의 아이템을 찾을 수 없습니다"));
+                new ExpenseNotFoundException("해당 ID의 아이탬을 찾을 수 없습니다. ID: " + id));
         expRepo.delete(expense);
     }
 
     //expenseId로 수정할 expense를 찾아 DTO로 리턴
     public ExpenseDTO getExpenseById(String id) {
         Expense expense = expRepo.findByExpenseId(id).orElseThrow(()->
-                new RuntimeException("해당 ID의 아이템을 찾을 수 없습니다"));
+                new ExpenseNotFoundException("해당 ID의 아이탬을 찾을 수 없습니다. ID: " + id));
         ExpenseDTO expenseDTO = mapToDTO(expense);
         //Form의 날짜입력 형식은 2023-6-17 형식이기 때문에 날짜만 다시 변환
         expenseDTO.setDateString(DateTimeUtil.convertDateToInput(expense.getDate()));
