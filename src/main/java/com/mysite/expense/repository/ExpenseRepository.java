@@ -11,9 +11,12 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
     //SELECT * FROM tbl_expense WHERE expenseId=?
     Optional<Expense> findByExpenseId(String expenseId);
     // 키워드로 모든 이름조회
-    List<Expense> findByNameContaining(String keyword);
+    List<Expense> findByNameContainingAndUserId(
+            String keyword, Long id);
     //키워드와 시작일과 종료일 사이의 값으로 조회
     List<Expense> findByNameContainingAndDateBetweenAndUserId(String keyword, Date startDate, Date endDate, Long id );
 
     List<Expense> findByUserId(Long id);
+
+
 }
