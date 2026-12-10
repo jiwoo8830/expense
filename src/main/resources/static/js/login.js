@@ -28,6 +28,11 @@ $(function () {
                     maxlength: '패스워드는 최대 10자 까지'
                 }
 
+            },
+            errorElement: 'span',
+            errorPlacement: function (error, element) {
+                error.addClass('help-block');
+                error.insertAfter(element);
             }
 
         });
