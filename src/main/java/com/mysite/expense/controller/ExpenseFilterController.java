@@ -3,6 +3,7 @@ package com.mysite.expense.controller;
 import com.mysite.expense.dto.ExpenseDTO;
 import com.mysite.expense.dto.ExpenseFilterDTO;
 import com.mysite.expense.service.ExpenseService;
+import com.mysite.expense.util.DateTimeUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,6 +24,7 @@ public class ExpenseFilterController {
         System.out.println(expenseFilterDTO);
         List<ExpenseDTO> list = expService.getFilterExpenses(expenseFilterDTO);
         model.addAttribute("expenses", list);
+        model.addAttribute("filter", new ExpenseFilterDTO(DateTimeUtil.getCurrentMonthStartDate(), DateTimeUtil.getCurrentMonthDate()));
         Long total = expService.totalExpenses(list);
         model.addAttribute("total", total);
         return "expenses-list";

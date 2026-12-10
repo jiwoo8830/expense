@@ -16,4 +16,10 @@ public class ExpenseFilterDTO {
     private String startDate;
     // 종료일
     private String endDate;
+
+    //한달 시작일과 현재일을 미리 입력하기 위한 생성자
+    public ExpenseFilterDTO(String startDate, String endDate) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
 }

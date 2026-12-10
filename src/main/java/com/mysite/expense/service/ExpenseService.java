@@ -12,6 +12,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.text.ParseException;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
@@ -28,7 +29,7 @@ public class ExpenseService {
     //모든 비용리스트 조회
     public List<ExpenseDTO> getAllExpenses(){
         User user = userService.getLoggedInUser();
-        List<Expense> list = expRepo.findByUserId(user.getId());
+        List<Expense> list = expRepo.findByUserIdAndDateBetween(user.getId(), Date.valueOf(LocalDate.now().withDayOfMonth(1)),Date.valueOf(LocalDate.now()));
         List<ExpenseDTO> listDTO = list.stream()
                 .map(expese -> mapToDTO(expese))
                 .collect(Collectors.toList());
